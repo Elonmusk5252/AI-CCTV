@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NightWatch | Workflow Diagram</title>
+<style>
+@page { size:A4; margin:0; }
+:root { --ink:#10212b; --muted:#5e7078; --paper:#f6f8f5; --white:#fff; --teal:#0a7775; --teal2:#0e9b91; --lime:#d9ec79; --orange:#ef8e4b; --line:#d8e2dd; --navy:#153b4a; }
+* { box-sizing:border-box; } body { margin:0; background:#dfe8e3; color:var(--ink); font-family:Arial,Helvetica,sans-serif; }
+.page { width:210mm; height:297mm; padding:20mm 18mm 16mm; margin:auto; background:var(--paper); position:relative; overflow:hidden; }
+.kicker { color:var(--teal); text-transform:uppercase; letter-spacing:2px; font-size:10px; font-weight:700; }
+h1 { font-size:35px; line-height:1.05; letter-spacing:-1px; margin:18px 0 12px; } p { font-size:12px; line-height:1.55; color:var(--muted); margin:0 0 10px; }
+.lede { font-size:16px; line-height:1.4; color:var(--navy); max-width:160mm; }
+.workflow { margin-top:24px; display:grid; gap:7px; }
+.row { display:grid; grid-template-columns:26mm 1fr; align-items:center; gap:11px; }
+.number { width:26mm; height:26mm; border-radius:50%; background:var(--teal); color:var(--lime); display:flex; align-items:center; justify-content:center; font-size:21px; font-weight:700; }
+.box { background:var(--white); border:1px solid var(--line); border-left:5px solid var(--teal2); border-radius:7px; padding:14px 16px; min-height:65px; }
+.box strong { display:block; font-size:15px; margin-bottom:5px; } .box span { color:var(--muted); font-size:11px; line-height:1.4; }
+.arrow { margin-left:12mm; color:var(--orange); font-size:23px; line-height:12px; }
+.gate { background:#fff8f1; border:2px solid var(--orange); border-radius:7px; padding:15px 16px; font-size:12px; line-height:1.5; }
+.band { background:var(--lime); padding:16px 18px; border-radius:7px; margin-top:25px; } .band p { color:#29433a; margin:0; font-size:13px; }
+.footer { position:absolute; bottom:9mm; left:18mm; right:18mm; border-top:1px solid var(--line); padding-top:6px; display:flex; justify-content:space-between; color:#83918c; font-size:9px; }
+</style></head>
+<body><section class="page">
+<div class="kicker">NightWatch / Investor Workflow</div>
+<h1>From live camera signal to actionable alert</h1>
+<p class="lede">NightWatch converts existing CCTV into a small number of time-bound security decisions, so operators act on meaningful events instead of watching raw footage continuously.</p>
+<div class="workflow">
+<div class="row"><div class="number">01</div><div class="box"><strong>Connect and capture</strong><span>RTSP, local video, or webcam enters the Windows edge application. Reconnect logic protects against unstable camera links.</span></div></div>
+<div class="arrow">↓</div>
+<div class="row"><div class="number">02</div><div class="box"><strong>Detect relevant objects</strong><span>CPU-first AI identifies people and, where enabled, weapon, fire, smoke, and related threat signals.</span></div></div>
+<div class="arrow">↓</div>
+<div class="row"><div class="number">03</div><div class="box"><strong>Apply shop-specific context</strong><span>Per-camera territory, night hours, persistence, cooldown, loitering, and severity rules reduce noisy detections.</span></div></div>
+<div class="arrow">↓</div>
+<div class="row"><div class="number">04</div><div class="gate"><strong>Decision gate</strong><br>Does the evidence persist and match the configured intent? Yes creates a normalized SecurityEvent. No continues monitoring without disturbing the operator.</div></div>
+<div class="arrow">↓</div>
+<div class="row"><div class="number">05</div><div class="box"><strong>Record and notify</strong><span>Store the event and optional snapshot locally, then send a WhatsApp alert or write to the configured log channel.</span></div></div>
+</div>
+<div class="band"><p><strong>Operator outcome:</strong> a time-bound, location-aware alert that can be acted on immediately.</p></div>
+<div class="footer"><span>NIGHTWATCH / CONFIDENTIAL DISCUSSION MATERIAL</span><span>01</span></div>
+</section></body></html>

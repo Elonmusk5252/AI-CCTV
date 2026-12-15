@@ -1,0 +1,42 @@
+venv/
+
+__pycache__/
+*.pyc
+
+.env
+
+# Local settings can contain camera URLs and service credentials
+/config.yaml
+*.local.yaml
+
+# Trained / generated model weights (large, regenerated via Colab)
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.zip
+
+# Runtime evidence
+data/*.db
+data/*.log
+data/snapshots/
+data/weapons/raw/
+data/verification/
+data/verification/report.json
+training/runs/
+training/checkpoints/
+
+# Training data and release packages are kept outside the source repository
+_archive/
+videos/
+release/
+
+# License keys (never commit)
+data/license.json
+
+# PyInstaller build output
+build/
+dist/
+
+.vscode/
+.idea/

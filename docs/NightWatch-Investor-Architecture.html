@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NightWatch | Investor Architecture Brief</title>
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink:#10212b; --muted:#5e7078; --paper:#f6f8f5; --white:#fff; --teal:#0a7775; --teal2:#0e9b91; --lime:#d9ec79; --orange:#ef8e4b; --line:#d8e2dd; --navy:#153b4a; }
+* { box-sizing:border-box; }
+body { margin:0; background:#dfe8e3; color:var(--ink); font-family:Arial, Helvetica, sans-serif; }
+.page { width:210mm; height:297mm; padding:18mm 17mm 15mm; margin:0 auto 8mm; background:var(--paper); position:relative; overflow:hidden; page-break-after:always; }
+.page:last-child { page-break-after:auto; }
+.kicker { color:var(--teal); text-transform:uppercase; letter-spacing:2.2px; font-size:9px; font-weight:700; }
+h1 { font-size:40px; line-height:1.02; letter-spacing:-1.2px; margin:16px 0 12px; max-width:165mm; }
+h2 { font-size:25px; margin:9px 0 10px; letter-spacing:-.4px; }
+h3 { font-size:13px; margin:0 0 6px; }
+p { font-size:11px; line-height:1.55; color:var(--muted); margin:0 0 9px; }
+.lede { font-size:16px; line-height:1.4; max-width:145mm; color:var(--navy); }
+.footer { position:absolute; bottom:8mm; left:17mm; right:17mm; display:flex; justify-content:space-between; border-top:1px solid var(--line); padding-top:5px; color:#83918c; font-size:8px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.card { background:var(--white); border:1px solid var(--line); border-radius:7px; padding:12px; }
+.card.dark { background:var(--navy); color:white; border-color:var(--navy); }
+.card.dark p { color:#c9d8d5; }
+.metric { font-size:27px; color:var(--teal); font-weight:700; margin-bottom:4px; }
+.label { font-size:9px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); font-weight:700; }
+.band { background:var(--lime); padding:15px 17px; border-radius:7px; margin:19px 0; }
+.band p { color:#29433a; margin:0; font-size:13px; }
+.tag { display:inline-block; border-radius:20px; background:#e4f3ef; color:var(--teal); padding:5px 8px; font-size:9px; font-weight:700; margin:2px 3px 2px 0; }
+.arch { margin-top:15px; display:grid; gap:8px; }
+.node { background:#fff; border:1px solid #bcd2c9; border-left:5px solid var(--teal2); border-radius:6px; padding:10px 12px; }
+.node strong { display:block; font-size:12px; margin-bottom:3px; }
+.node span { color:var(--muted); font-size:10px; }
+.arrow { text-align:center; color:var(--orange); font-size:18px; height:9px; line-height:9px; }
+.flow { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; align-items:stretch; margin:16px 0; }
+.flow .node { border-left:0; border-top:4px solid var(--teal2); min-height:76px; }
+.flow .node strong { font-size:11px; }
+.flow .node span { font-size:9px; }
+.pillrow { margin:10px 0 15px; }
+.matrix { width:100%; border-collapse:collapse; margin-top:12px; font-size:10px; }
+.matrix th { background:var(--navy); color:#fff; text-align:left; padding:8px; }
+.matrix td { border-bottom:1px solid var(--line); padding:8px; vertical-align:top; }
+.matrix tr:nth-child(even) td { background:#eef4f0; }
+.check { color:var(--teal); font-weight:700; }
+.timeline { border-left:3px solid var(--teal2); margin:18px 0 0 8px; padding-left:18px; }
+.milestone { position:relative; margin:0 0 18px; }
+.milestone:before { content:""; position:absolute; left:-26px; top:1px; width:11px; height:11px; border-radius:50%; background:var(--orange); border:3px solid var(--paper); }
+.milestone strong { font-size:12px; }
+.milestone p { margin-top:3px; font-size:10px; }
+.cover-mark { width:58px; height:58px; border-radius:14px; background:var(--teal); color:var(--lime); display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:700; margin-top:8px; }
+.note { font-size:9px; color:#73837c; margin-top:12px; }
+.diagram { margin-top:18px; display:grid; gap:8px; }
+.diagram-row { display:grid; grid-template-columns:23mm 1fr 23mm; align-items:center; gap:8px; }
+.stepno { width:23mm; height:23mm; border-radius:50%; background:var(--teal); color:var(--lime); display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:700; }
+.stepbox { background:var(--white); border:1px solid var(--line); border-radius:7px; padding:12px 14px; min-height:55px; }
+.stepbox strong { display:block; font-size:13px; margin-bottom:4px; }
+.stepbox span { color:var(--muted); font-size:10px; }
+.decision { border:2px solid var(--orange); background:#fff8f1; border-radius:7px; padding:12px 14px; font-size:11px; line-height:1.45; }
+.connector { text-align:center; color:var(--orange); font-size:20px; font-weight:700; }
+.integration { display:grid; grid-template-columns:1fr 38mm 1fr; gap:10px; align-items:stretch; margin-top:20px; }
+.integration-col { display:grid; gap:8px; }
+.integration-head { background:var(--navy); color:#fff; border-radius:7px; padding:11px 12px; font-size:12px; font-weight:700; }
+.integration-item { background:var(--white); border:1px solid var(--line); border-radius:7px; padding:11px 12px; min-height:54px; }
+.integration-item strong { display:block; font-size:11px; margin-bottom:3px; }
+.integration-item span { color:var(--muted); font-size:9px; line-height:1.35; }
+.boundary { background:var(--lime); border-radius:7px; padding:14px 8px; display:flex; flex-direction:column; justify-content:center; text-align:center; font-size:10px; font-weight:700; line-height:1.4; }
+.boundary .arrow { height:auto; margin:10px 0; }
+.legend { display:flex; gap:14px; margin-top:14px; font-size:9px; color:var(--muted); }
+.legend span:before { content:""; display:inline-block; width:9px; height:9px; border-radius:2px; background:var(--teal); margin-right:5px; vertical-align:-1px; }
+.legend span:nth-child(2):before { background:var(--orange); }
+.legend span:nth-child(3):before { background:var(--lime); border:1px solid #aabd55; }
+@media print { body { background:#fff; } .page { margin:0; } }
+</style>
+</head>
+<body>
+<section class="page">
+  <div class="cover-mark">NW</div>
+  <div class="kicker" style="margin-top:23px">Investor architecture brief | September 2026</div>
+  <h1>NightWatch turns existing CCTV into an active night-security layer.</h1>
+  <p class="lede">A local-first AI security platform for shops: connect existing cameras, define the territory that matters, and receive an actionable WhatsApp alert when risk persists.</p>
+  <div class="band"><p><strong>Investment thesis:</strong> NightWatch upgrades installed CCTV infrastructure without requiring a cloud video subscription, a new camera estate, or a high-end GPU.</p></div>
+  <div class="grid3" style="margin-top:28px">
+    <div class="card"><div class="metric">Local</div><h3>Privacy by architecture</h3><p>Video, inference, snapshots, and event history stay on the customer PC.</p></div>
+    <div class="card"><div class="metric">24+</div><h3>Live-view target</h3><p>Designed for low-end Windows 10/11 PCs with CPU-first operation.</p></div>
+    <div class="card"><div class="metric">Annual</div><h3>Recurring license</h3><p>Device-bound licensing supports a repeatable shop-by-shop commercial model.</p></div>
+  </div>
+  <p class="note">This brief describes the current product architecture and clearly marks planned extensions. Detection is an assistive security feature, not a guarantee of loss prevention.</p>
+  <div class="footer"><span>NIGHTWATCH / CONFIDENTIAL DISCUSSION MATERIAL</span><span>01</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">01 / Product architecture</div>
+  <h2>From camera signal to useful action</h2>
+  <p>The product separates perception from business decision-making. That keeps the system replaceable, testable, and deployable on modest customer hardware.</p>
+  <div class="arch">
+    <div class="node"><strong>1. Existing CCTV / RTSP / webcam</strong><span>Camera sources are opened with reconnect and transport fallback. Multi-camera configuration is supported.</span></div>
+    <div class="arrow">↓</div>
+    <div class="node"><strong>2. Capture and live view</strong><span>Frames are read locally; the UI remains responsive while analysis runs in a separate worker.</span></div>
+    <div class="arrow">↓</div>
+    <div class="node"><strong>3. Replaceable AI detectors</strong><span>YOLO person detection is bundled. RF-DETR supports weapon and fire/smoke extensions through the same detector interface.</span></div>
+    <div class="arrow">↓</div>
+    <div class="node"><strong>4. Rules and context</strong><span>Territory area or line, night window, persistence debounce, cooldown, loitering, and threat severity turn detections into decisions.</span></div>
+    <div class="arrow">↓</div>
+    <div class="node" style="border-left-color:var(--orange)"><strong>5. SecurityEvent: the core product output</strong><span>One normalized event can be stored, alerted, verified, audited, or reported to a future cloud service.</span></div>
+  </div>
+  <div class="pillrow"><span class="tag">Camera abstraction</span><span class="tag">Detector interface</span><span class="tag">Rules engine</span><span class="tag">Event model</span><span class="tag">Alert channels</span></div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card dark"><h3>Why this scales</h3><p>New models do not require rewriting camera, rules, storage, or alerting code. The product can add capabilities without destabilizing the operating core.</p></div>
+    <div class="card"><h3>Current capability set</h3><p>Person intrusion, area and line territories, fire/smoke, weapon refinement, loitering, people counting, threat badges, snapshots, and performance watchdog behavior are wired into the product.</p></div>
+  </div>
+  <div class="footer"><span>NIGHTWATCH / SYSTEM DESIGN</span><span>02</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">02 / Workflow diagram</div>
+  <h2>How NightWatch turns live video into an alert</h2>
+  <p>A simple operating loop keeps the product understandable: observe, interpret, apply context, create an event, and notify the operator.</p>
+  <div class="diagram">
+    <div class="diagram-row"><div class="stepno">01</div><div class="stepbox"><strong>Connect and capture</strong><span>RTSP, local video, or webcam enters the Windows edge application. Reconnect logic protects against unstable camera links.</span></div><div></div></div>
+    <div class="connector">↓</div>
+    <div class="diagram-row"><div class="stepno">02</div><div class="stepbox"><strong>Detect relevant objects</strong><span>CPU-first AI identifies people and, where enabled, weapon, fire, smoke, and related threat signals.</span></div><div></div></div>
+    <div class="connector">↓</div>
+    <div class="diagram-row"><div class="stepno">03</div><div class="stepbox"><strong>Apply shop-specific context</strong><span>Per-camera territory, night hours, persistence, cooldown, loitering, and severity rules reduce noisy detections.</span></div><div></div></div>
+    <div class="connector">↓</div>
+    <div class="diagram-row"><div class="stepno">04</div><div class="decision"><strong>Decision gate: does the evidence persist and match the configured intent?</strong><br>Yes creates a normalized SecurityEvent. No continues monitoring without disturbing the operator.</div><div></div></div>
+    <div class="connector">↓</div>
+    <div class="diagram-row"><div class="stepno">05</div><div class="stepbox"><strong>Record and notify</strong><span>Store the event and optional snapshot locally, then send a WhatsApp alert or write to the configured log channel.</span></div><div></div></div>
+  </div>
+  <div class="band" style="margin-top:22px"><p><strong>Operator outcome:</strong> the shopkeeper receives a time-bound, location-aware alert instead of a continuous stream of raw camera footage.</p></div>
+  <div class="legend"><span>Edge processing</span><span>Decision point</span><span>Customer intent / configuration</span></div>
+  <div class="footer"><span>NIGHTWATCH / END-TO-END WORKFLOW</span><span>03</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">03 / Integration diagram</div>
+  <h2>One edge engine, focused integrations</h2>
+  <p>NightWatch integrates with the customer’s existing camera estate and familiar messaging channel while keeping the commercial control plane separate from video processing.</p>
+  <div class="integration">
+    <div class="integration-col">
+      <div class="integration-head">Customer environment</div>
+      <div class="integration-item"><strong>CCTV / DVR / RTSP</strong><span>Existing camera infrastructure; no camera replacement required.</span></div>
+      <div class="integration-item"><strong>Windows 10/11 PC</strong><span>Runs capture, AI inference, rules, UI, local storage, and tray operation.</span></div>
+      <div class="integration-item"><strong>Shopkeeper</strong><span>Configures territories and receives alerts on WhatsApp.</span></div>
+    </div>
+    <div class="boundary"><div>LOCAL-FIRST<br>DATA BOUNDARY</div><div class="arrow">↔</div><div>Only explicit service calls cross this boundary.</div></div>
+    <div class="integration-col">
+      <div class="integration-head">External services</div>
+      <div class="integration-item"><strong>Meta WhatsApp Cloud API</strong><span>Reliable template-based alert delivery.</span></div>
+      <div class="integration-item"><strong>FastAPI + MongoDB</strong><span>Account records, license issue, validation, and revocation only.</span></div>
+      <div class="integration-item"><strong>Future cloud reporter</strong><span>Reserved, disabled seam for opt-in event and heartbeat reporting.</span></div>
+    </div>
+  </div>
+  <div class="arch" style="margin-top:25px">
+    <div class="node"><strong>Inbound: camera data</strong><span>Camera frames enter the local engine and are not sent to the license backend.</span></div>
+    <div class="arrow">↓</div>
+    <div class="node" style="border-left-color:var(--orange)"><strong>Core: NightWatch edge application</strong><span>Capture → AI → rules → SecurityEvent → local store and alert adapters.</span></div>
+    <div class="arrow">↙ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↘</div>
+    <div class="grid2"><div class="node"><strong>Outbound: operator alert</strong><span>WhatsApp Cloud API receives the message required to act.</span></div><div class="node"><strong>Outbound: license check</strong><span>Backend receives license key and device identity, not customer video.</span></div></div>
+  </div>
+  <div class="footer"><span>NIGHTWATCH / INTEGRATION BOUNDARIES</span><span>04</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">02 / Data boundary</div>
+  <h2>Local-first by design, cloud-ready by choice</h2>
+  <p>The privacy boundary is a product feature, not a policy promise. The customer camera path is intentionally independent from the license service.</p>
+  <div class="flow">
+    <div class="node"><strong>Customer cameras</strong><span>RTSP / local video / webcam</span></div>
+    <div class="node"><strong>Windows app</strong><span>Capture, inference, rules, UI</span></div>
+    <div class="node"><strong>Local evidence</strong><span>SQLite events + snapshots</span></div>
+    <div class="node"><strong>Alert delivery</strong><span>WhatsApp Cloud or local log</span></div>
+  </div>
+  <div class="card" style="border:2px solid var(--teal); margin:20px 0; padding:16px">
+    <h3>What leaves the PC?</h3><p><strong>By default:</strong> nothing from the video path. The online backend validates device-bound licenses and manages account records. A future cloud reporter is an explicit, opt-in extension point and is disabled today.</p>
+  </div>
+  <table class="matrix">
+    <tr><th>Asset</th><th>Primary location</th><th>Investor relevance</th></tr>
+    <tr><td>Camera frames</td><td>Customer PC</td><td>Lower privacy exposure and lower bandwidth dependency.</td></tr>
+    <tr><td>AI inference</td><td>Customer PC / CPU</td><td>Works with installed CCTV and avoids per-minute cloud inference costs.</td></tr>
+    <tr><td>Events and snapshots</td><td>Local SQLite and filesystem</td><td>Fast local audit trail; customer controls retention and access.</td></tr>
+    <tr><td>License identity</td><td>FastAPI + MongoDB backend</td><td>Supports annual recurring revenue and revocation without transporting video.</td></tr>
+    <tr><td>WhatsApp alert</td><td>Meta WhatsApp Cloud API</td><td>Uses the channel shopkeepers already understand and act on.</td></tr>
+  </table>
+  <p class="note">The product documentation also includes an offline HMAC validation fallback with a short grace period for connectivity interruptions.</p>
+  <div class="footer"><span>NIGHTWATCH / PRIVACY AND OPERATIONS</span><span>03</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">03 / Operating workflow</div>
+  <h2>A shopkeeper configures intent, not software complexity</h2>
+  <p>The workflow converts a general CCTV feed into a small number of meaningful, time-bound security decisions.</p>
+  <div class="grid2" style="margin-top:17px">
+    <div class="card"><div class="label">Step 01</div><h3>Connect cameras</h3><p>Paste an RTSP link, select a local source, or scan common CCTV ports on the local network.</p></div>
+    <div class="card"><div class="label">Step 02</div><h3>Draw the territory</h3><p>Mark an area polygon or entrance line per camera. No hard-coded shop geometry.</p></div>
+    <div class="card"><div class="label">Step 03</div><h3>Set operating context</h3><p>Choose night hours, AI per camera, alert channel, and the persistence/cooldown behavior.</p></div>
+    <div class="card"><div class="label">Step 04</div><h3>Receive an actionable alert</h3><p>A normalized event is saved locally and sent through the selected WhatsApp channel when conditions persist.</p></div>
+  </div>
+  <div class="band" style="margin-top:22px"><p><strong>Decision logic:</strong> detection alone is not an alert. The system combines object evidence, territory, time window, persistence, and cooldown before creating a SecurityEvent.</p></div>
+  <div class="grid3" style="margin-top:23px">
+    <div class="card"><h3>Area mode</h3><p>Person center enters the drawn polygon.</p></div>
+    <div class="card"><h3>Line mode</h3><p>Person center crosses the two-point entrance line.</p></div>
+    <div class="card"><h3>Hazard modes</h3><p>Fire, smoke, weapon refinement, and loitering can raise event severity.</p></div>
+  </div>
+  <div class="card dark" style="margin-top:23px"><h3>Operational resilience</h3><p>RTSP reconnect, latest-frame analysis, a watchdog for slow inference, system tray operation, autostart, and a packaged installer reduce day-to-day friction for non-technical operators.</p></div>
+  <div class="footer"><span>NIGHTWATCH / CUSTOMER WORKFLOW</span><span>04</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">04 / Commercial architecture</div>
+  <h2>Designed for a repeatable local deployment model</h2>
+  <p>NightWatch is a desktop product with a lightweight commercial control plane. This keeps deployment practical for shops while preserving a path to recurring revenue.</p>
+  <div class="flow" style="grid-template-columns:repeat(3,1fr); margin-top:21px">
+    <div class="node"><strong>Acquire</strong><span>Installer wizard, EULA, privacy policy, and user undertaking establish a clear onboarding gate.</span></div>
+    <div class="node"><strong>Activate</strong><span>Customer supplies a stable device code; vendor issues an annual signed license key.</span></div>
+    <div class="node"><strong>Renew</strong><span>Online validation supports account control; offline fallback protects continuity during short outages.</span></div>
+  </div>
+  <h3 style="margin-top:28px">Architecture supports focused expansion</h3>
+  <table class="matrix">
+    <tr><th>Layer</th><th>Current position</th><th>Expansion path</th></tr>
+    <tr><td>Deployment</td><td class="check">Packaged Windows application and installer</td><td>More field-tested hardware profiles and streamlined channel distribution</td></tr>
+    <tr><td>Security intelligence</td><td class="check">Person, territory, fire/smoke, weapon scaffold, loitering</td><td>Improved weights, higher recall, additional event classes</td></tr>
+    <tr><td>Engagement</td><td class="check">WhatsApp Cloud API plus local logging</td><td>Escalation policies, additional messaging channels, operator workflows</td></tr>
+    <tr><td>Platform services</td><td class="check">License validation backend</td><td>Customer portal, billing/CRM, fleet health, reporting</td></tr>
+    <tr><td>Data services</td><td>Local event store; cloud seam reserved</td><td>Explicit opt-in telemetry and fleet analytics without changing the local engine</td></tr>
+  </table>
+  <div class="band" style="margin-top:21px"><p><strong>Capital efficiency:</strong> the core value is delivered at the edge, while the recurring control plane remains comparatively small and focused.</p></div>
+  <div class="footer"><span>NIGHTWATCH / BUSINESS MODEL</span><span>05</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">05 / Delivery and investor lens</div>
+  <h2>What is built, what is next, and what unlocks scale</h2>
+  <div class="timeline">
+    <div class="milestone"><strong>Built: AI threat core</strong><p>192 automated tests reported in the project work log; person intrusion, multi-camera UI, threat paths, verification flow, and performance watchdog are integrated.</p></div>
+    <div class="milestone"><strong>Built: commercial packaging</strong><p>Windows application, installer acceptance flow, annual device-bound licensing, local SQLite events, RTSP reconnect, system tray, and WhatsApp delivery.</p></div>
+    <div class="milestone"><strong>Next: field validation</strong><p>Validate on real shop PCs and DVRs, tune model thresholds, complete the fire/smoke training run, and refresh the packaged model set.</p></div>
+    <div class="milestone"><strong>Next: distribution layer</strong><p>Turn the validated deployment into a repeatable onboarding and support motion for local shopkeepers and channel partners.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:27px">
+    <div class="card dark"><h3>Core defensibility</h3><p>Not just a detector: a complete edge workflow connecting camera reliability, intent configuration, event semantics, alert delivery, licensing, and operator UX.</p></div>
+    <div class="card"><h3>Key diligence questions</h3><p>Field false-positive rate, installation time, retention/support economics, hardware envelope, and conversion from pilot to annual renewal.</p></div>
+  </div>
+  <div class="band" style="margin-top:22px"><p><strong>Closing:</strong> NightWatch is positioned as an edge security product that makes existing surveillance actionable, privacy-conscious, and commercially repeatable.</p></div>
+  <p class="note">Prepared from the project architecture and progress records. Current claims should be updated after field trials and legal review.</p>
+  <div class="footer"><span>NIGHTWATCH / INVESTOR DISCUSSION MATERIAL</span><span>06</span></div>
+</section>
+</body>
+</html>

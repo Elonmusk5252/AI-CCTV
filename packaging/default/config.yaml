@@ -1,0 +1,127 @@
+# NightWatch default configuration - SHIPPED with the installer.
+#
+# This file is what a new customer gets. It must never contain:
+#   - absolute paths from the build machine
+#   - the developer's camera URLs / credentials
+#   - API tokens or license secrets (leave blank; the user fills these in)
+#
+# `config.yaml` in the project root is the LIVE development config and is
+# deliberately NOT shipped. This file is the clean template.
+
+camera:
+  # Bundled demo clip (relative to the NightWatch folder), so the app shows real
+  # video with no camera configured. Replace with your RTSP camera URL, e.g.
+  #   source: rtsp://user:password@192.168.1.64:554/stream1
+  source: demo/demo_fire.mp4
+  sources:
+  - name: Demo Camera
+    source: demo/demo_fire.mp4
+    enabled: true
+    ai_enabled: true
+    territory:
+      mode: none
+      points: []
+      line: []
+  width: 640
+  height: 480
+  read_timeout_sec: 5.0
+  reconnect_attempts: 5
+  reconnect_delay_sec: 5.0
+
+pipeline:
+  analyze_fps: 1.0
+
+model:
+  # YOLO COCO covers person + vehicles with no training required.
+  detector: yolo
+  classes:
+  - person
+  - car
+  - truck
+  - bus
+  - motorcycle
+  - bicycle
+  confidence_threshold: 0.4
+  yolo:
+    weights: yolov8n.pt
+  rfdetr:
+    model_size: nano
+    checkpoint: null
+
+geofence:
+  mode: none
+  points: []
+  line: []
+
+# Person / geofence alerts only fire inside this window. Widen it (or set
+# enabled: false) if you want alerts during the day.
+night_window:
+  enabled: true
+  start: '21:00'
+  end: 06:00
+
+debounce:
+  required_seconds: 3.0
+  cooldown_seconds: 60.0
+
+alert:
+  # log | whatsapp | whatsapp_cloud
+  channel: log
+  whatsapp_number: ''
+  whatsapp_wait_time: 20
+  whatsapp_close_time: 10
+  whatsapp_cloud_phone_id: ''
+  whatsapp_cloud_token: ''
+  whatsapp_cloud_template: nightwatch_alert
+  whatsapp_cloud_language: en
+
+license:
+  grace_days: 7
+  secret: ''
+  key_file: data\license.json
+  online:
+    enabled: false
+    endpoint: https://nightwatch-api.example.com/api/v1/license/validate
+    timeout_sec: 4
+    fallback_offline: true
+
+store:
+  database: data\events.db
+
+cloud:
+  enabled: false
+  endpoint: ''
+  heartbeat_interval_sec: 300
+
+snapshots:
+  directory: data\snapshots
+
+logging:
+  level: INFO
+
+performance:
+  display_target_fps: 24
+  ai_inference_timeout_sec: 5.0
+  ai_slow_passes_before_degrade: 3
+
+threat:
+  fire_smoke_enabled: true
+  fire_smoke_interval_sec: 3.0
+  fire_smoke_degraded_interval_sec: 15.0
+  fire_smoke_model_size: nano
+  fire_smoke_checkpoint: models/fire_smoke_rfdetr.pt
+  weapon_refine_enabled: true
+  refine_margin_scale: 0.3
+  refine_confidence_threshold: 0.6
+  max_refine_boxes: 8
+  fire_smoke_required_seconds: 2.0
+  fire_smoke_cooldown_seconds: 60.0
+  loiter_seconds: 30.0
+  loiter_cooldown_seconds: 120.0
+  # Per-class confidence floors (lowercase class name). Wired to FireSmokeRule.
+  # LEFT EMPTY ON PURPOSE: the current fire/smoke checkpoint reports 0.61 on a
+  # plain street scene AND only 0.55-0.76 on real fire - the distributions
+  # overlap, so ANY floor high enough to kill the false positive also kills real
+  # detections. Do not raise these until the Colab fine-tune is done.
+  class_confidences: {}
+  verification_dir: data\verification

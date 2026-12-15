@@ -1,0 +1,31 @@
+NIGHTWATCH BOND / UNDERTAKING OF THE USER
+
+By installing and using NightWatch, you (the User) give the following
+undertaking to the Company:
+
+1. I understand that NightWatch is a monitoring aid and NOT a guarantee of
+   security. I understand that the software, the camera, the CCTV system, the
+   DVR, the network, or the power supply may fail at any time.
+
+2. I understand and accept that IF THE CAMERA OR THE SOFTWARE FAILS TO DETECT
+   an intrusion, a person, a weapon, or any event - for ANY reason, including
+   camera failure, poor lighting, an offline device, a power cut, or a software
+   error - it is NOT the fault of the Company, and the Company is not
+   responsible for any loss, theft, damage, or injury that may result.
+
+3. I confirm that I am installing this software at my own risk and that I
+   remain fully responsible for the security of my premises.
+
+4. FOR TESTING PURPOSES, I agree that data related to my installation MAY BE
+   TAKEN / COLLECTED by the Company (including device code, event records, and
+   snapshots) to improve the product, as described in the Privacy Policy.
+
+5. I agree that the license is for one (1) computer only, for one (1) year,
+   and must be renewed annually.
+
+6. I agree to hold the Company harmless and to not hold it liable for any
+   direct or indirect losses arising from the use or inability to use
+   NightWatch.
+
+I acknowledge that I have read and understood this bond, the Privacy Policy,
+and the End User License Agreement, and I accept their terms freely.

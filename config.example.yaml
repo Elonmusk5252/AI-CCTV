@@ -1,0 +1,83 @@
+# Copy this file to config.yaml and set local camera / alert options.
+camera:
+  source: "0"
+  sources:
+    - name: Camera
+      source: "0"
+      enabled: true
+      ai_enabled: true
+      territory:
+        mode: none
+        points: []
+        line: []
+  width: 640
+  height: 480
+  read_timeout_sec: 5.0
+  reconnect_attempts: 5
+  reconnect_delay_sec: 5.0
+pipeline:
+  analyze_fps: 1.0
+model:
+  detector: yolo
+  classes:
+    - person
+  confidence_threshold: 0.4
+  yolo:
+    weights: yolov8n.pt
+geofence:
+  mode: none
+  points: []
+  line: []
+night_window:
+  enabled: true
+  start: "21:00"
+  end: "06:00"
+debounce:
+  required_seconds: 3.0
+  cooldown_seconds: 60.0
+alert:
+  channel: log
+  whatsapp_number: ""
+  whatsapp_cloud_phone_id: ""
+  whatsapp_cloud_token: ""
+  whatsapp_cloud_template: nightwatch_alert
+  whatsapp_cloud_language: en
+license:
+  grace_days: 7
+  secret: ""
+  key_file: data/license.json
+  online:
+    enabled: false
+    endpoint: https://nightwatch-api.example.com/api/v1/license/validate
+    timeout_sec: 4
+    fallback_offline: true
+store:
+  database: data/events.db
+cloud:
+  enabled: false
+  endpoint: ""
+  heartbeat_interval_sec: 300
+snapshots:
+  directory: data/snapshots
+logging:
+  level: INFO
+performance:
+  display_target_fps: 24
+  ai_inference_timeout_sec: 5.0
+  ai_slow_passes_before_degrade: 3
+threat:
+  fire_smoke_enabled: true
+  fire_smoke_interval_sec: 3.0
+  fire_smoke_degraded_interval_sec: 15.0
+  fire_smoke_model_size: nano
+  fire_smoke_checkpoint: models/fire_smoke_rfdetr.pt
+  weapon_refine_enabled: true
+  refine_margin_scale: 0.3
+  refine_confidence_threshold: 0.6
+  max_refine_boxes: 8
+  fire_smoke_required_seconds: 2.0
+  fire_smoke_cooldown_seconds: 60.0
+  loiter_seconds: 30.0
+  loiter_cooldown_seconds: 120.0
+  class_confidences: {}
+  verification_dir: data/verification

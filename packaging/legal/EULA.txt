@@ -1,0 +1,84 @@
+NIGHTWATCH END USER LICENSE AGREEMENT (EULA)
+
+Please read this agreement carefully before installing or using NightWatch.
+By installing, you agree to be bound by its terms. If you do not agree,
+do not install or use the software.
+
+1. GRANT OF LICENSE
+Subject to your acceptance of this agreement and payment of the applicable
+annual license fee, the Company grants you a non-exclusive, non-transferable,
+revocable license to install and use NightWatch on ONE (1) computer, identified
+by its device code, for a term of one (1) year from the license start date
+("License Term"). The license must be renewed annually.
+
+2. DEVICE BINDING
+The license key is bound to the device code of the computer on which it is
+activated. It may not be shared, resold, or used on multiple computers.
+Transferring the software to another computer requires a new or re-issued
+license key from the Company.
+
+3. RESTRICTIONS
+You may not copy, modify, decompile, reverse engineer, or create derivative
+works of the software, except as permitted by law. You may not remove or alter
+any license, copyright, or trademark notices.
+
+4. UPDATES
+The Company may provide updates to the software. This agreement applies to all
+updates unless an update is accompanied by a separate agreement.
+
+5. WARRANTY DISCLAIMER
+The software is provided "AS IS", without warranty of any kind, express or
+implied, including but not limited to warranties of merchantability, fitness
+for a particular purpose, and non-infringement. NightWatch is an aid, not a
+guarantee of security.
+
+6. LIMITATION OF LIABILITY
+To the maximum extent permitted by law, the Company shall not be liable for any
+loss, damage, theft, injury, or any direct, indirect, incidental, special,
+consequential, or punitive damages arising out of or related to the use or
+inability to use the software, including but not limited to:
+   - failure of the camera, CCTV system, DVR, network, or power supply;
+   - failure or delay of the software to detect a person, intrusion, weapon,
+     fire, smoke, or any event;
+   - failure or delay in the delivery of WhatsApp or other alerts;
+   - any alert that is not received or not received in time.
+
+7. MINIMUM HARDWARE REQUIREMENTS
+NightWatch is designed for low-end Windows PCs but requires a minimum
+specification to maintain a stable detection rate:
+   - Processor: Intel i5 8th Gen / Ryzen 5 (or equivalent)
+   - RAM: 8 GB
+   - Storage: SSD (recommended for fast model loading)
+   - OS: Windows 10/11 (64-bit)
+Performance on hardware below these specifications is not guaranteed and may
+lead to lag or missed detections.
+
+8. NO GUARANTEE OF DETECTION
+You acknowledge that the software uses automated video analysis, which is not
+infallible. Cameras may fail, lighting may change, the system may go offline,
+and the software may not detect every event. The Company does not guarantee
+that any intrusion will be detected, prevented, or reported, and the Company
+is not responsible for any consequences if the camera or the software fails to
+detect anything. You remain solely responsible for the security of your
+premises.
+
+9. THIRD-PARTY NOTICES
+NightWatch includes software licensed under third-party terms:
+   - RF-DETR (Apache License 2.0)
+   - Ultralytics YOLO (AGPL-3.0 License / Commercial)
+   - FFmpeg (LGPL/GPL)
+The use of these components is subject to their respective licenses.
+
+10. TESTING AND DATA
+During installation, testing, or beta use, the software may collect and
+transmit usage data, event records, device codes, and snapshots to the Company
+to improve the product. See the Privacy Policy.
+
+11. TERMINATION
+The Company may terminate this license if you breach any term. Upon termination
+you must uninstall the software.
+
+12. GOVERNING LAW
+This agreement is governed by the laws of India. Disputes are subject to the
+exclusive jurisdiction of the courts at the Company's registered place of
+business.

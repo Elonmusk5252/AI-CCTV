@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NightWatch — User Guide</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    color: #1f2933;
+    background: #f5f7fa;
+    padding: 24px 16px 64px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0b3d91, #1450b8);
+    color: #fff;
+    border-radius: 12px;
+    padding: 32px 32px 28px;
+    margin-bottom: 28px;
+  }
+  header h1 { font-size: 30px; letter-spacing: 0.5px; }
+  header p { margin-top: 8px; opacity: 0.95; font-size: 15px; }
+  .badge {
+    display: inline-block; background: #ffd166; color: #123;
+    font-weight: 600; font-size: 12px; padding: 3px 10px;
+    border-radius: 999px; margin-top: 12px;
+  }
+  h2 {
+    font-size: 20px; color: #0b3d91;
+    margin: 36px 0 12px; padding-left: 12px;
+    border-left: 4px solid #0b3d91;
+  }
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 20px 22px; margin: 14px 0;
+  }
+  .card h3 { font-size: 16px; color: #0b3d91; margin-bottom: 8px; }
+  .card p, .card li { font-size: 14.5px; }
+  ul, ol { padding-left: 22px; margin: 8px 0; }
+  li { margin: 5px 0; }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps > li {
+    counter-increment: step; position: relative;
+    padding-left: 46px; margin: 14px 0; font-size: 14.5px;
+  }
+  .steps > li::before {
+    content: counter(step); position: absolute; left: 0; top: 0;
+    width: 30px; height: 30px; line-height: 30px; text-align: center;
+    background: #0b3d91; color: #fff; border-radius: 50%;
+    font-weight: 700; font-size: 14px;
+  }
+  .btn {
+    display: inline-block; background: #eef2f7; border: 1px solid #c9d4e4;
+    border-radius: 6px; padding: 1px 8px; font-size: 13px; font-weight: 600;
+    color: #0b3d91; white-space: nowrap;
+  }
+  .warn {
+    background: #fff8e1; border: 1px solid #f2d024; border-radius: 8px;
+    padding: 14px 18px; margin: 14px 0; font-size: 14px;
+  }
+  .warn b { color: #7a5c00; }
+  .tip {
+    background: #e8f4ec; border: 1px solid #9cd4ab; border-radius: 8px;
+    padding: 14px 18px; margin: 14px 0; font-size: 14px;
+  }
+  code {
+    background: #eef2f7; border-radius: 4px; padding: 1px 6px;
+    font-family: Consolas, monospace; font-size: 13px;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border: 1px solid #d9e1ec; }
+  th { background: #eef2f7; color: #0b3d91; }
+  .legal {
+    background: #fdf2f2; border: 1px solid #eeb0b0; border-radius: 8px;
+    padding: 14px 18px; margin: 14px 0; font-size: 13.5px; color: #5a1414;
+  }
+  footer { margin-top: 44px; text-align: center; color: #7b8794; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>NightWatch — User Guide</h1>
+  <p>How to install and use NightWatch to watch your shop's CCTV and get a
+  WhatsApp alert when someone enters your marked territory at night.</p>
+  <span class="badge">Version 1.0 &nbsp;·&nbsp; Works on Windows 10 / 11 (64-bit)</span>
+  <p style="font-size:13px;color:#9fb3c8;margin-top:6px">Version 1.0 refresh:
+  live camera feeds are now crash-proof (a slow or lost camera drops frames
+  instead of closing the app) and every accepted checkbox in the installer and
+  Settings now shows a clear white tick.</p>
+</header>
+
+<h2>What NightWatch does</h2>
+<div class="card">
+  <p>NightWatch connects to your shop's CCTV camera, looks at the video with
+  built-in AI, and watches a zone <b>you draw</b> on the screen (your territory,
+  for example in front of your shutter). During the night window, if a
+  <b>person</b> enters that area or crosses the line you marked, NightWatch
+  sends a <b>WhatsApp alert</b> to your phone and saves an evidence picture.</p>
+  <p>Everything runs locally on your PC. The video never leaves your computer.</p>
+</div>
+
+<h2>1. Install the app</h2>
+<ol class="steps">
+  <li>Copy the <b>NightWatchSetup</b> folder (and the <b>NightWatch</b> app folder
+      it installs) to your shop's PC. You can put them on a USB stick.</li>
+  <li>Open the folder and double-click <b>NightWatchSetup.exe</b>.</li>
+  <li>The setup wizard will show three pages you must read and accept before the
+      app can be installed: the <b>End User License Agreement</b>, the
+      <b>Privacy Policy</b>, and the <b>Bond / Undertaking</b>.
+      Tick the "I have read and accept" box on each page. The <span class="btn">Next</span>
+      button stays locked until you do.</li>
+  <li>Choose the destination folder and whether you want NightWatch to
+      <b>start automatically</b> when the PC starts.</li>
+  <li>Click <span class="btn">Install</span> and wait for it to finish.
+      A record of your acceptance is saved on the PC.</li>
+  <li>At the end you can launch NightWatch right away.</li>
+</ol>
+
+<h2>2. First time: activate your license</h2>
+<div class="card">
+  <p>NightWatch works for <b>one PC for one year</b>. A license key is tied to
+  your specific computer, so it will not work on another machine.</p>
+  <ol class="steps">
+    <li>Open the app. In the side panel, click <span class="btn">Copy Device Code</span>.
+        This copies a short code that identifies your PC.</li>
+    <li>Send that code to the person who sold you NightWatch, together with your
+        payment for the yearly license.</li>
+    <li>You will receive a <b>license key</b>. Click
+        <span class="btn">Enter License Key</span>, paste the key, and confirm.</li>
+    <li>The license label shows your expiry date. When fewer than 7 days remain it
+        turns amber so you know to renew.</li>
+  </ol>
+  <p class="tip"><b>Renewal:</b> when the year ends, copy the device code again,
+  pay for the new year, and paste the new key you receive. You keep the same
+  device code.</p>
+</div>
+
+<h2>3. Set up your camera and settings</h2>
+<div class="card">
+  <p>In the settings form on the right side of the window:</p>
+  <ul>
+    <li><b>Video source:</b> the address of your camera. Type an RTSP address like
+        <code>rtsp://user:password@camera-ip</code>, or press
+        <span class="btn">Browse...</span> to choose a video file. (The number
+        <code>0</code> uses the PC's webcam for testing.)</li>
+    <li><b>Night window start / end:</b> the hours NightWatch is active,
+        e.g. start 21:00, end 06:00. Times past midnight are supported.</li>
+    <li><b>Alert channel:</b> choose <b>Log only</b> (just records events),
+        <b>WhatsApp (free)</b> (beta, needs WhatsApp Web logged in), or
+        <b>WhatsApp Cloud (paid)</b> (the reliable option — recommended).</li>
+    <li><b>WhatsApp number:</b> the phone number that receives the alerts, with
+        the country code, e.g. <code>+9198xxxxxxxx</code>.</li>
+    <li>If your vendor set up WhatsApp Cloud, also enter the <b>Cloud phone id</b>,
+        <b>Cloud token</b> and <b>Cloud template</b> they gave you.</li>
+  </ul>
+  <p>Click <span class="btn">Save Settings</span> when done.</p>
+</div>
+
+<h2>4. Mark your territory (important)</h2>
+<div class="card">
+  <p>NightWatch only alerts you about <b>your</b> zone. Each shop draws its own —
+  nothing is pre-set. You can choose one of three modes in the
+  <b>Territory mode</b> dropdown:</p>
+  <table>
+    <tr><th>Mode</th><th>What it does</th><th>How to draw it</th></tr>
+    <tr>
+      <td><b>Area</b></td>
+      <td>Alerts when a person <b>enters the marked area</b>.</td>
+      <td>Click 3 or more points around your territory on the video, then press
+          <span class="btn">Finish Territory</span>.</td>
+    </tr>
+    <tr>
+      <td><b>Line</b></td>
+      <td>Alerts when a person <b>crosses the marked line</b>.</td>
+      <td>Click 2 points across the entrance. It saves automatically.</td>
+    </tr>
+    <tr>
+      <td><b>None</b></td>
+      <td>Alerts for any person in the view.</td>
+      <td>No drawing needed.</td>
+    </tr>
+  </table>
+  <p>Steps:</p>
+  <ol class="steps">
+    <li>Choose <b>Area</b> or <b>Line</b> in the <b>Territory mode</b> dropdown.</li>
+    <li>Press <span class="btn">Mark Territory</span> and click the points on the
+        live video (Area = 3+ points around your territory; Line = 2 points
+        across the entrance).</li>
+    <li>For Area, press <span class="btn">Finish Territory</span>.</li>
+    <li>Press <span class="btn">Save Settings</span> so it is saved.</li>
+  </ol>
+  <p>Use <span class="btn">Clear Territory</span> to remove your marking and go
+  back to "alert anywhere".</p>
+</div>
+
+<h2>5. Start monitoring</h2>
+<div class="card">
+  <p>Press the big <span class="btn">Start Monitoring</span> button. The button
+  changes to <span class="btn">Stop Monitoring</span>. NightWatch now:</p>
+  <ol class="steps">
+    <li>Reads the camera feed at about 1 frame per second (keeps the PC light).</li>
+    <li>Detects people with AI.</li>
+    <li>Checks if a person is inside your area or crossed your line during the
+        night window.</li>
+    <li>If a person stays in the zone for about 3 seconds, it sends a
+        <b>WhatsApp alert</b> to your number and saves an evidence picture.
+        It then waits a short time before sending another alert, so you are not
+        spammed.</li>
+  </ol>
+  <p>Every alert appears in the <b>Event log</b> on the right, and events are
+  stored on the PC.</p>
+</div>
+
+<h2>6. Close the window (tray &amp; autostart)</h2>
+<div class="card">
+  <p>Closing the window does <b>not</b> stop monitoring — NightWatch keeps running
+  quietly in the system tray (near the clock). Use the tray icon menu and choose
+  <b>Quit</b> to fully stop it.</p>
+  <p>If the installer's <b>autostart</b> option was enabled (or you ran the app
+  with <code>--install-autostart</code>), NightWatch starts hidden in the tray
+  and monitoring begins automatically when the PC turns on. That way you do not
+  have to remember to start it every evening.</p>
+</div>
+
+<h2>7. Troubleshooting</h2>
+<div class="card">
+  <table>
+    <tr><th>Problem</th><th>Solution</th></tr>
+    <tr>
+      <td>No video / black screen</td>
+      <td>Make sure you are running the <b>Version 1.0 refresh</b> build. Check the
+          <b>Video source</b> address; test with a video file first. For RTSP
+          cameras check the username, password and IP are correct. If the feed is
+          slow or the camera briefly loses connection, the picture may pause for a
+          few seconds and then continue by itself.</td>
+    </tr>
+    <tr>
+      <td>No WhatsApp alert arrives</td>
+      <td>Check the <b>WhatsApp number</b> includes the country code
+          (<code>+91...</code>). For the free channel, WhatsApp Web must be logged
+          in on the PC with the screen unlocked. The paid WhatsApp Cloud channel is
+          recommended for unattended shops.</td>
+    </tr>
+    <tr>
+      <td>No alert but a person was there</td>
+      <td>Remember alerts only fire during the <b>night window</b>, only for
+          <b>your marked territory</b>, and only after the person stays for ~3
+          seconds. Check the Event log and the territory drawing.</td>
+    </tr>
+    <tr>
+      <td>Camera disconnects</td>
+      <td>NightWatch automatically retries reconnecting to RTSP cameras. Check the
+          camera's network connection.</td>
+    </tr>
+    <tr>
+      <td>License expired</td>
+      <td>Copy the device code, renew with your vendor, and paste the new key via
+          <span class="btn">Enter License Key</span>. You get a grace period after
+          expiry before it stops.</td>
+    </tr>
+  </table>
+</div>
+
+<h2>Important — please read</h2>
+<div class="legal">
+  <p><b>No guarantee of detection.</b> NightWatch uses AI and a camera. If the
+  camera or the software fails to detect an intrusion, it is <b>not</b> the
+  fault of the company and the company is not liable for any resulting loss.
+  NightWatch is an extra layer of security — not a substitute for locks,
+  guards, or insurance.</p>
+  <p><b>For testing purposes, data may be taken.</b> During installation,
+  testing, or beta use, usage data, event records, device codes, and snapshots
+  may be collected by the company to improve the product. You accepted this in
+  the installer.</p>
+  <p>The full terms are in the <b>End User License Agreement</b>, <b>Privacy
+  Policy</b> and <b>Bond / Undertaking</b> shown during installation.</p>
+</div>
+
+<footer>NightWatch — installed per the license agreement. For help, contact your NightWatch vendor.</footer>
+
+</div>
+</body>
+</html>

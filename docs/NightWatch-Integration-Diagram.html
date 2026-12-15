@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NightWatch | Integration Diagram</title>
+<style>
+@page { size:A4; margin:0; }
+:root { --ink:#10212b; --muted:#5e7078; --paper:#f6f8f5; --white:#fff; --teal:#0a7775; --teal2:#0e9b91; --lime:#d9ec79; --orange:#ef8e4b; --line:#d8e2dd; --navy:#153b4a; }
+* { box-sizing:border-box; } body { margin:0; background:#dfe8e3; color:var(--ink); font-family:Arial,Helvetica,sans-serif; }
+.page { width:210mm; height:297mm; padding:20mm 18mm 16mm; margin:auto; background:var(--paper); position:relative; overflow:hidden; }
+.kicker { color:var(--teal); text-transform:uppercase; letter-spacing:2px; font-size:10px; font-weight:700; }
+h1 { font-size:35px; line-height:1.05; letter-spacing:-1px; margin:18px 0 12px; } h2 { font-size:19px; margin:0 0 8px; } p { font-size:12px; line-height:1.55; color:var(--muted); margin:0 0 10px; }
+.lede { font-size:16px; line-height:1.4; color:var(--navy); }
+.integration { display:grid; grid-template-columns:1fr 40mm 1fr; gap:11px; align-items:stretch; margin-top:25px; }
+.column { display:grid; gap:9px; } .head { background:var(--navy); color:#fff; border-radius:7px; padding:13px; font-size:14px; font-weight:700; }
+.item { background:var(--white); border:1px solid var(--line); border-radius:7px; padding:14px; min-height:70px; } .item strong { display:block; font-size:13px; margin-bottom:5px; } .item span { color:var(--muted); font-size:11px; line-height:1.4; }
+.boundary { background:var(--lime); border-radius:7px; padding:15px 9px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; font-size:11px; font-weight:700; line-height:1.45; } .boundary .arrow { font-size:25px; color:var(--orange); margin:16px 0; }
+.arch { margin-top:28px; display:grid; gap:8px; } .node { background:#fff; border:1px solid #bcd2c9; border-left:5px solid var(--teal2); border-radius:7px; padding:13px 15px; } .node strong { display:block; font-size:13px; margin-bottom:4px; } .node span { color:var(--muted); font-size:10px; } .arrow { text-align:center; color:var(--orange); font-size:20px; line-height:12px; }
+.note { margin-top:24px; background:#fff8f1; border:2px solid var(--orange); border-radius:7px; padding:14px 16px; } .note p { margin:0; font-size:12px; color:#674b35; }
+.footer { position:absolute; bottom:9mm; left:18mm; right:18mm; border-top:1px solid var(--line); padding-top:6px; display:flex; justify-content:space-between; color:#83918c; font-size:9px; }
+</style></head>
+<body><section class="page">
+<div class="kicker">NightWatch / Investor Integration</div>
+<h1>One edge engine, focused integrations</h1>
+<p class="lede">NightWatch connects to the customer’s existing camera estate and familiar messaging channel while keeping the commercial control plane separate from video processing.</p>
+<div class="integration">
+<div class="column"><div class="head">Customer environment</div><div class="item"><strong>CCTV / DVR / RTSP</strong><span>Existing camera infrastructure; no camera replacement required.</span></div><div class="item"><strong>Windows 10/11 PC</strong><span>Runs capture, AI inference, rules, UI, local storage, and tray operation.</span></div><div class="item"><strong>Shopkeeper</strong><span>Configures territories and receives alerts on WhatsApp.</span></div></div>
+<div class="boundary"><div>LOCAL-FIRST<br>DATA BOUNDARY</div><div class="arrow">↔</div><div>Only explicit service calls cross this boundary.</div></div>
+<div class="column"><div class="head">External services</div><div class="item"><strong>Meta WhatsApp Cloud API</strong><span>Reliable template-based alert delivery.</span></div><div class="item"><strong>FastAPI + MongoDB</strong><span>Account records, license issue, validation, and revocation only.</span></div><div class="item"><strong>Future cloud reporter</strong><span>Reserved, disabled seam for opt-in event and heartbeat reporting.</span></div></div>
+</div>
+<div class="arch"><div class="node"><strong>Inbound: camera data</strong><span>Camera frames enter the local engine and are not sent to the license backend.</span></div><div class="arrow">↓</div><div class="node" style="border-left-color:var(--orange)"><strong>Core: NightWatch edge application</strong><span>Capture → AI → rules → SecurityEvent → local store and alert adapters.</span></div><div class="arrow">↙　　　　　　　　　↘</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="node"><strong>Operator alert</strong><span>WhatsApp receives the message required to act.</span></div><div class="node"><strong>License check</strong><span>Backend receives license key and device identity, not customer video.</span></div></div></div>
+<div class="note"><p><strong>Privacy boundary:</strong> video, inference, snapshots, and event history stay on the customer PC by default. MongoDB is used for account and license management.</p></div>
+<div class="footer"><span>NIGHTWATCH / CONFIDENTIAL DISCUSSION MATERIAL</span><span>01</span></div>
+</section></body></html>

@@ -1,0 +1,21 @@
+# NightWatch runtime dependencies
+numpy
+opencv-python
+PyYAML
+requests
+
+# Detection
+rfdetr                 # RF-DETR weapon + person detector (default)
+
+# Desktop UI
+PyQt6
+
+# RTSP streaming: PyAV reads RTSP with FFmpeg socket timeouts and without
+# blocking the UI thread (OpenCV's FFmpeg backend can hang forever on a
+# stalled stream). FFmpeg is statically linked, so no extra DLLs are needed.
+av
+
+
+
+# Packaging (dev only)
+pyinstaller
