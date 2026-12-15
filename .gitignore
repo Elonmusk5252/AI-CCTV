@@ -22,7 +22,6 @@ data/*.log
 data/snapshots/
 data/weapons/raw/
 data/verification/
-data/verification/report.json
 training/runs/
 training/checkpoints/
 

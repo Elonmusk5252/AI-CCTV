@@ -1,6 +1,7 @@
-import requests
 import json
 import os
+import requests
+
 # First API call with reasoning
 response = requests.post(
   url="https://openrouter.ai/api/v1/chat/completions",
